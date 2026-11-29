@@ -7,6 +7,13 @@
 
     <title>{{ isset($title) ? $title . ' — ' : '' }}{{ config('app.name') }} Admin</title>
 
+    <link rel="icon" href="{{ asset('assests/favicon.ico') }}" sizes="any">
+    <link rel="icon" href="{{ asset('assests/icon-master.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('assests/favicon-32x32.png') }}" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="{{ asset('assests/apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ asset('assests/site.webmanifest') }}">
+    <meta name="theme-color" content="#294D40">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -24,14 +31,12 @@
 
         {{-- Sidebar --}}
         <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
-               class="fixed inset-y-0 left-0 z-40 w-64 bg-[#29483C] text-[#FAF8F2] flex flex-col justify-between transition-transform duration-200 ease-out lg:static lg:translate-x-0 shrink-0">
-            <div>
+               class="fixed inset-y-0 left-0 z-40 flex h-screen w-64 shrink-0 flex-col bg-[#29483C] text-[#FAF8F2] transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:translate-x-0">
+            <div class="flex min-h-0 flex-1 flex-col">
                 {{-- Brand Header --}}
-                <div class="h-16 px-5 flex items-center justify-between border-b border-white/10">
+                <div class="h-16 shrink-0 px-5 flex items-center justify-between border-b border-white/10">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 min-w-0">
-                        <span class="w-8 h-8 rounded-full bg-[#82977B]/30 border border-[#C5A66D]/50 flex items-center justify-center font-serif text-sm font-semibold text-[#C5A66D] shrink-0">
-                            Y
-                        </span>
+                        <img src="{{ asset('assests/icon-master.svg') }}" alt="" class="w-8 h-8 rounded-full shrink-0">
                         <div class="truncate">
                             <div class="font-serif text-sm font-semibold text-white truncate">{{ config('app.name') }}</div>
                             <div class="text-[11px] uppercase tracking-wider text-[#C5A66D]">Admin Studio</div>
@@ -49,7 +54,7 @@
                 </div>
 
                 {{-- Navigation Links --}}
-                <nav class="p-4 space-y-1 text-sm overflow-y-auto max-h-[calc(100vh-8rem)]" aria-label="Admin Navigation">
+                <nav class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 space-y-1 text-sm scrollbar-thin scrollbar-thumb-[#82977B]/60 scrollbar-track-transparent" aria-label="Admin Navigation">
                     <p class="px-3 pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C5A66D]/80">
                         Overview
                     </p>
@@ -150,7 +155,7 @@
             </div>
 
             {{-- Sidebar Footer --}}
-            <div class="p-4 border-t border-white/10 space-y-2 text-xs">
+            <div class="shrink-0 p-4 border-t border-white/10 space-y-2 text-xs">
                 <a href="{{ route('home') }}"
                    target="_blank"
                    rel="noopener noreferrer"

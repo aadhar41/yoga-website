@@ -1,5 +1,7 @@
 <?php
 
+use App\Enums\ContentStatus;
+use App\Models\Programme;
 use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
@@ -20,6 +22,18 @@ it('lets staff reach the dashboard but not staff management', function () {
     $staff = makeUser('staff');
     $this->actingAs($staff)->get('/admin')->assertOk();
     $this->actingAs($staff)->get('/admin/staff')->assertForbidden();
+});
+
+it('counts only published programmes on the dashboard', function () {
+    Programme::factory()->create(['status' => ContentStatus::Published]);
+    Programme::factory()->create(['status' => ContentStatus::Draft]);
+
+    $response = $this->actingAs(makeUser('staff'))
+        ->get(route('admin.dashboard'));
+
+    $response->assertOk()
+        ->assertViewHas('stats', fn (array $stats): bool => $stats['published_programmes'] === 1
+            && $stats['total_programmes'] === 2);
 });
 
 it('lets the owner manage staff', fn () => $this->actingAs(makeUser('owner'))->get('/admin/staff')->assertOk());
