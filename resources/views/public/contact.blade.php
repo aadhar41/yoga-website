@@ -4,13 +4,25 @@
 @endphp
 
 @php
+    $phone = setting('contact.phone', '9717846638');
+    $email = setting('contact.business_email', 'deepaajm01@gmail.com');
+    $whatsappDigits = preg_replace('/\D+/', '', (string) setting('contact.whatsapp', '919717846638'));
+    $instagramUrl = setting('social.instagram');
+    $facebookUrl = setting('social.facebook');
+    $youtubeUrl = setting('social.youtube');
+    $mapUrl = setting('venue.map_url');
+
+    $formattedPhone = str_starts_with((string) $phone, '+')
+        ? $phone
+        : '+91-' . ltrim((string) $phone, '0');
+
     $localBusinessSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'LocalBusiness',
         'name' => config('app.name') . ' — Yogacharya Deepashree Gaur',
         'url' => route('contact'),
-        'telephone' => '+91-9717846638',
-        'email' => 'deepaajm01@gmail.com',
+        'telephone' => $formattedPhone,
+        'email' => $email,
         'address' => [
             '@type' => 'PostalAddress',
             'addressLocality' => 'Jaipur',
@@ -206,21 +218,54 @@
                     <dl class="space-y-3 text-sm border-t border-stone-100 pt-4">
                         <div>
                             <dt class="text-xs uppercase tracking-wider text-stone-500">Phone</dt>
-                            <dd class="font-medium text-stone-900">9717846638</dd>
+                            <dd class="font-medium text-stone-900">
+                                <a href="tel:{{ preg_replace('/[^\d+]/', '', (string) $phone) }}" class="hover:underline">
+                                    {{ $phone }}
+                                </a>
+                            </dd>
                         </div>
                         <div>
                             <dt class="text-xs uppercase tracking-wider text-stone-500">Email</dt>
-                            <dd class="font-medium text-stone-900">deepaajm01@gmail.com</dd>
+                            <dd class="font-medium text-stone-900">
+                                <a href="mailto:{{ $email }}" class="hover:underline">
+                                    {{ $email }}
+                                </a>
+                            </dd>
                         </div>
                     </dl>
 
-                    <div class="pt-2">
-                        <a href="https://wa.me/919717846638?text={{ urlencode('Namaste, I would like to enquire about yoga classes and wellness programmes.') }}"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="inline-flex items-center justify-center w-full px-5 py-3 rounded-full border border-[#29483C] text-[#29483C] text-sm font-medium hover:bg-[#82977B]/15 transition">
-                            Enquire via WhatsApp
-                        </a>
+                    <div class="pt-2 space-y-3">
+                        @if ($whatsappDigits !== '')
+                            <a href="https://wa.me/{{ $whatsappDigits }}?text={{ urlencode('Namaste, I would like to enquire about yoga classes and wellness programmes.') }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center w-full px-5 py-3 rounded-full border border-[#29483C] text-[#29483C] text-sm font-medium hover:bg-[#82977B]/15 transition">
+                                Enquire via WhatsApp
+                            </a>
+                        @endif
+
+                        @if ($mapUrl)
+                            <a href="{{ $mapUrl }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center w-full px-5 py-2.5 rounded-full bg-[#FAF8F2] border border-stone-200 text-stone-700 text-xs font-medium hover:border-[#82977B] transition">
+                                View Studio Location on Map
+                            </a>
+                        @endif
+
+                        @if ($instagramUrl || $facebookUrl || $youtubeUrl)
+                            <div class="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs font-medium text-[#29483C]">
+                                @if ($instagramUrl)
+                                    <a href="{{ $instagramUrl }}" target="_blank" rel="noopener noreferrer" class="hover:underline">Instagram</a>
+                                @endif
+                                @if ($facebookUrl)
+                                    <a href="{{ $facebookUrl }}" target="_blank" rel="noopener noreferrer" class="hover:underline">Facebook</a>
+                                @endif
+                                @if ($youtubeUrl)
+                                    <a href="{{ $youtubeUrl }}" target="_blank" rel="noopener noreferrer" class="hover:underline">YouTube</a>
+                                @endif
+                            </div>
+                        @endif
                     </div>
                 </div>
 
