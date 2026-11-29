@@ -15,14 +15,20 @@
 @endphp
 
 @php
+    $phone = setting('contact.phone', '9717846638');
+    $email = setting('contact.business_email', 'deepaajm01@gmail.com');
+    $formattedPhone = str_starts_with((string) $phone, '+')
+        ? $phone
+        : '+91-' . ltrim((string) $phone, '0');
+
     $personSchema = [
         '@context' => 'https://schema.org',
         '@type' => 'Person',
         'name' => 'Yogacharya Deepashree Gaur',
         'jobTitle' => 'Certified Yoga Instructor & Holistic Wellness Guide',
         'url' => url('/'),
-        'telephone' => '+91-9717846638',
-        'email' => 'deepaajm01@gmail.com',
+        'telephone' => $formattedPhone,
+        'email' => $email,
         'address' => [
             '@type' => 'PostalAddress',
             'addressLocality' => 'Jaipur',

@@ -139,6 +139,13 @@
                             Audit Log
                         </a>
                     @endif
+
+                    @if (Route::has('admin.settings.edit'))
+                        <a href="{{ route('admin.settings.edit') }}"
+                        class="flex items-center px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.settings.*') ? 'bg-[#82977B] text-white font-medium' : 'text-stone-200 hover:bg-white/10' }}">
+                            Website Settings
+                        </a>
+                    @endif
                 </nav>
             </div>
 

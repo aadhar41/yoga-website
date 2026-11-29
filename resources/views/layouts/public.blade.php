@@ -17,6 +17,15 @@
         {{ $meta }}
     @endisset
 
+    @php
+        $footerPhone = setting('contact.phone', '9717846638');
+        $footerEmail = setting('contact.business_email', 'deepaajm01@gmail.com');
+        $footerWhatsapp = preg_replace('/\D+/', '', (string) setting('contact.whatsapp', '919717846638'));
+        $footerInstagram = setting('social.instagram');
+        $footerFacebook = setting('social.facebook');
+        $footerYoutube = setting('social.youtube');
+    @endphp
+
     <link rel="icon" href="{{ asset('assests/favicon.ico') }}" sizes="any">
     <link rel="icon" href="{{ asset('assests/icon-master.svg') }}" type="image/svg+xml">
     <link rel="icon" href="{{ asset('assests/favicon-32x32.png') }}" type="image/png" sizes="32x32">
